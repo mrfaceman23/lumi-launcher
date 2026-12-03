@@ -7,11 +7,11 @@ package app.lumi.launcher
 
 enum class TileSize(val units: Int) { MEDIUM(2), WIDE(4) }
 
-enum class TileKind { CLOCK, LISTEN, PHOTOS, STORAGE, HELP, FOLDER, APP, MY_APPS, ALL_APPS }
+enum class TileKind { CLOCK, LISTEN, PHOTOS, STORAGE, HELP, FOLDER, APP, MY_APPS, ALL_APPS, REQUEST }
 
 /** The little line drawing on a tile. */
 enum class Glyph {
-    SCHOOL, TALK, MAIL, CROCHET, WATCH, SHOP, HOME, MONEY, TOOLS, MY_APPS, HELP, STORAGE, PHOTOS, LISTEN, ALL_APPS
+    SCHOOL, TALK, MAIL, CROCHET, WATCH, SHOP, HOME, MONEY, TOOLS, MY_APPS, HELP, STORAGE, PHOTOS, LISTEN, ALL_APPS, REQUEST
 }
 
 data class TileDef(
@@ -96,7 +96,7 @@ object Catalog {
         listOf(
             "com.android.settings", "com.sec.android.app.popupcalculator", "com.sec.android.app.clockpackage",
             "com.samsung.android.calendar", "com.sec.android.app.voicenote", "com.sec.android.app.myfiles",
-            "com.google.android.apps.adm", "com.hp.printercontrol", "com.tailscale.ipn",
+            "com.sec.android.app.camera", "com.google.android.apps.adm", "com.hp.printercontrol", "com.tailscale.ipn",
             "com.asustor.aifoto.plus", "dk.tacit.android.foldersync.lite", "dk.tacit.android.foldersync.full",
             "dev.imranr.obtainium",
             "com.sec.android.app.music", "com.samsung.android.app.notes", "com.android.vending",
@@ -120,10 +120,11 @@ object Catalog {
                 // Easy to find, but a tap does nothing: it only calls on press and hold.
                 TileDef("help", TileKind.HELP, TileSize.MEDIUM, "Call for help", RED, Glyph.HELP),
                 school, talk, mail, crochet, watch,
+                // Opens Jellyseerr on Athena so she can ask for a movie or show (address in settings).
+                TileDef("request", TileKind.REQUEST, TileSize.MEDIUM, "Request a movie", RED, Glyph.REQUEST),
                 TileDef("spotify", TileKind.APP, TileSize.MEDIUM, "Spotify", packages = listOf("com.spotify.music")),
                 TileDef("kindle", TileKind.APP, TileSize.MEDIUM, "Kindle", packages = listOf("com.amazon.kindle")),
                 TileDef("chrome", TileKind.APP, TileSize.MEDIUM, "Internet", packages = listOf("com.android.chrome", "com.sec.android.app.sbrowser")),
-                TileDef("camera", TileKind.APP, TileSize.MEDIUM, "Camera", packages = listOf("com.sec.android.app.camera")),
                 TileDef("files", TileKind.APP, TileSize.MEDIUM, "My files", labelHint = "AiData", packages = listOf("com.asustor.aidata")),
                 TileDef("game", TileKind.APP, TileSize.MEDIUM, "Royal Match", packages = listOf("com.dreamgames.royalmatch")),
                 shopping, home, money, tools,

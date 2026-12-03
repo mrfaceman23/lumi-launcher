@@ -26,6 +26,11 @@ class Prefs(context: Context) {
         get() = sp.getString("coders_desk", "").orEmpty()
         set(v) = sp.edit().putString("coders_desk", v.trim()).apply()
 
+    /** Jellyseerr on Athena, reached over Tailscale. The Request a movie tile opens it. */
+    var requestUrl: String
+        get() = sp.getString("request_url", null) ?: "http://100.73.189.28:5055"
+        set(v) = sp.edit().putString("request_url", v.trim().trimEnd('/')).apply()
+
     /** Audiobookshelf server on the NAS, e.g. http://192.168.1.82:13378 */
     var absUrl: String
         get() = sp.getString("abs_url", "").orEmpty()

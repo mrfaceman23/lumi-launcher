@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+- New Request a movie tile (red, next to Watch): opens Jellyseerr on Athena over Tailscale so Mom can ask for a movie or show. The address can be changed in settings.
+- Camera moved from its own tile into the Tools folder to make room, so the start screen stays gap-free.
+
 ## 0.1.2
 - The new Coder's Desk app sits first in the School folder. The old Coder's Desk web link hides once the app is installed.
 

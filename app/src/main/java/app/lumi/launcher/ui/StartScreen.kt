@@ -230,6 +230,10 @@ private fun Tile(tile: TileDef, vm: LauncherViewModel, onAskPhotos: () -> Unit, 
             seed = tile.id.hashCode(), color = color, label = tile.label, glyph = tile.glyph!!,
             apps = vm.myApps(), modifier = modifier,
         ) { vm.openFolder = tile.id }
+        TileKind.REQUEST -> PlainTile(color, tile.label, "or a show", tile.glyph!!, modifier) {
+            val url = vm.prefs.requestUrl
+            if (url.isBlank()) vm.toast("Requests aren't set up yet") else vm.openUrl(url)
+        }
         TileKind.ALL_APPS -> PlainTile(color, tile.label, "A to Z", tile.glyph!!, modifier) { vm.allAppsOpen = true }
         TileKind.APP -> {
             val app = vm.resolve(tile)
