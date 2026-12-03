@@ -3,8 +3,8 @@
 <!-- resume-card -->
 **Resume card** · updated 2026-11-12
 - **State:** COMPLETE (bugs only)
-- **Version:** 0.1.2 (tag v0.1.2, commit fca722e)
-- **In progress:** 0.1.3 (Request a movie tile) on branch `request-tile`, waiting for Jordan's go. Needs Tailscale installed on her tablet.
+- **Version:** 0.1.3
+- **Last done (Dec 2):** 0.1.3 released: Request a movie tile opens Jellyseerr on Athena (http://100.73.189.28:5055) over Tailscale; Camera moved into Tools (Jordan OK'd). Needs Tailscale installed and on, on her tablet.
 - **Last done:** Nov 11: 0.1.2, the new Coder's Desk app sits first in the School folder (old web link hides once the app is installed).
 - **Next step:** Bugs only.
 - **Blocked on:** My files tile waits on AiData being installed on her tablet.
