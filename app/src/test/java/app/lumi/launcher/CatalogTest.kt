@@ -53,6 +53,14 @@ class CatalogTest {
     }
 
     @Test
+    fun booksKeepsTheSpotSheGaveKindle() {
+        val out = applyOrder(Catalog.startTiles, "clock,kindle,listen")
+        assertEquals(listOf("clock", "books", "listen"), out.take(3).map { it.id })
+        assertEquals(1, out.count { it.id == "books" })
+        assertEquals(Catalog.startTiles.size, out.size)
+    }
+
+    @Test
     fun onlySameSizeTilesSwap() {
         val d = Catalog.startTiles
         val wide = d.first { it.size == TileSize.WIDE }.id

@@ -55,10 +55,10 @@ import app.lumi.launcher.Glyph
 import app.lumi.launcher.LauncherViewModel
 import kotlinx.coroutines.launch
 
-/** One thing inside a folder: an installed app, or a saved link (Coder's Desk). */
+/** One thing inside a folder: an installed app, or a saved link (Coder's Desk, Comics). */
 private sealed interface FolderItem {
     data class App(val app: AppEntry) : FolderItem
-    data class Link(val label: String, val url: String) : FolderItem
+    data class Link(val label: String, val sub: String, val glyph: Glyph, val url: String) : FolderItem
 }
 
 /**
@@ -96,7 +96,12 @@ fun FolderPanel(vm: LauncherViewModel) {
                 if (f != null) {
                     addAll(vm.folderApps(f).map { FolderItem.App(it) })
                     // The old Coder's Desk web link only shows until the Coder's Desk app is installed.
-                    if (f.id == "school" && vm.prefs.codersDeskUrl.isNotBlank() && none { it is FolderItem.App && it.app.component.packageName == "app.codersdesk" }) add(0, FolderItem.Link("Coder's Desk", vm.prefs.codersDeskUrl))
+                    if (f.id == "school" && vm.prefs.codersDeskUrl.isNotBlank() && none { it is FolderItem.App && it.app.component.packageName == "app.codersdesk" }) add(0, FolderItem.Link("Coder's Desk", "Study", Glyph.SCHOOL, vm.prefs.codersDeskUrl))
+                    // Comics open in the browser. They sit right after Audiobookshelf, or first if it isn't installed.
+                    if (f.id == "books" && vm.prefs.comicsUrl.isNotBlank()) {
+                        val after = indexOfFirst { it is FolderItem.App && it.app.component.packageName == Catalog.AUDIOBOOKSHELF } + 1
+                        add(after, FolderItem.Link("Comics", "Read", Glyph.COMICS, vm.prefs.comicsUrl))
+                    }
                 } else {
                     addAll(vm.myApps().map { FolderItem.App(it) })
                 }
@@ -144,7 +149,7 @@ fun FolderPanel(vm: LauncherViewModel) {
                                         onClick = { vm.openFolder = null; vm.launch(item.app) },
                                         onLongClick = { vm.openAppInfo(item.app) },
                                     )
-                                    is FolderItem.Link -> PlainTile(color, item.label, "Study", Glyph.SCHOOL, cell) {
+                                    is FolderItem.Link -> PlainTile(color, item.label, item.sub, item.glyph, cell) {
                                         vm.openFolder = null; vm.openUrl(item.url)
                                     }
                                 }

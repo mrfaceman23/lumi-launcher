@@ -51,6 +51,7 @@ fun SettingsScreen(vm: LauncherViewModel, onMakeDefault: () -> Unit, versionName
         var coders by remember { mutableStateOf(vm.prefs.codersDeskUrl) }
         var absUrl by remember { mutableStateOf(vm.prefs.absUrl) }
         var requestUrl by remember { mutableStateOf(vm.prefs.requestUrl) }
+        var comicsUrl by remember { mutableStateOf(vm.prefs.comicsUrl) }
         var absToken by remember { mutableStateOf(vm.prefs.absToken) }
 
         fun save() {
@@ -59,6 +60,7 @@ fun SettingsScreen(vm: LauncherViewModel, onMakeDefault: () -> Unit, versionName
             vm.prefs.codersDeskUrl = coders
             vm.prefs.absUrl = absUrl
             vm.prefs.requestUrl = requestUrl
+            vm.prefs.comicsUrl = comicsUrl
             vm.prefs.absToken = absToken
             vm.refreshListening()
         }
@@ -95,6 +97,9 @@ fun SettingsScreen(vm: LauncherViewModel, onMakeDefault: () -> Unit, versionName
 
             Heading("Request a movie tile")
             Field("Jellyseerr address (Tailscale must be on)", requestUrl, KeyboardType.Uri) { requestUrl = it }
+
+            Heading("Books folder")
+            Field("Comics address (Kavita on the NAS)", comicsUrl, KeyboardType.Uri) { comicsUrl = it }
 
             Heading("Audiobookshelf (Keep listening tile)")
             Field("Server address, like http://192.168.1.82:13378", absUrl, KeyboardType.Uri) { absUrl = it }

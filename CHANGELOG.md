@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+- New Books folder: Audiobookshelf, Comics and Kindle in one place. Comics opens Kavita on the NAS in her browser; the address can be changed in settings.
+- It takes the Kindle tile's spot (even if she moved it), so the start screen stays gap-free. Keep listening stays where it is.
+
 ## 0.1.3
 - New Request a movie tile (red, next to Watch): opens Jellyseerr on Athena over Tailscale so Mom can ask for a movie or show. The address can be changed in settings.
 - Camera moved from its own tile into the Tools folder to make room, so the start screen stays gap-free.

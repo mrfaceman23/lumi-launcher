@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import app.lumi.launcher.ui.DarkPalette
+import app.lumi.launcher.ui.FolderPanel
 import app.lumi.launcher.ui.LocalMotionOn
 import app.lumi.launcher.ui.LocalPalette
 import app.lumi.launcher.ui.StartScreen
@@ -34,7 +35,10 @@ class ScreenshotTest {
         setup(vm)
         compose.setContent {
             CompositionLocalProvider(LocalPalette provides DarkPalette, LocalMotionOn provides false) {
-                Box(Modifier.fillMaxSize()) { StartScreen(vm, isDefaultHome = true, onMakeDefault = {}, onAskPhotos = {}) }
+                Box(Modifier.fillMaxSize()) {
+                    StartScreen(vm, isDefaultHome = true, onMakeDefault = {}, onAskPhotos = {})
+                    FolderPanel(vm)
+                }
             }
         }
         compose.onRoot().captureRoboImage("screenshots/$name.png")
@@ -49,4 +53,7 @@ class ScreenshotTest {
 
     @Config(qualifiers = "w1180dp-h737dp-land-xhdpi", sdk = [34])
     @Test fun arranging() = shot("arranging") { it.startArranging(); it.arrangeTap("school") }
+
+    @Config(qualifiers = "w1180dp-h737dp-land-xhdpi", sdk = [34])
+    @Test fun booksFolder() = shot("books-folder") { it.openFolder = "books" }
 }

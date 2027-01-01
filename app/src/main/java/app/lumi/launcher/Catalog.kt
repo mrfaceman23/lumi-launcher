@@ -11,7 +11,7 @@ enum class TileKind { CLOCK, LISTEN, PHOTOS, STORAGE, HELP, FOLDER, APP, MY_APPS
 
 /** The little line drawing on a tile. */
 enum class Glyph {
-    SCHOOL, TALK, MAIL, CROCHET, WATCH, SHOP, HOME, MONEY, TOOLS, MY_APPS, HELP, STORAGE, PHOTOS, LISTEN, ALL_APPS, REQUEST
+    SCHOOL, TALK, MAIL, CROCHET, WATCH, SHOP, HOME, MONEY, TOOLS, MY_APPS, HELP, STORAGE, PHOTOS, LISTEN, ALL_APPS, REQUEST, BOOKS, COMICS
 }
 
 data class TileDef(
@@ -72,6 +72,11 @@ object Catalog {
         "crochet", TileKind.FOLDER, TileSize.MEDIUM, "Crochet", MAGENTA, Glyph.CROCHET,
         listOf("com.rfsp.pocketcrochet", "com.pinterest"),
     )
+    /** Audiobooks, comics (Kavita on the NAS, added as a link in Panels.kt) and Kindle in one place. */
+    val books = TileDef(
+        "books", TileKind.FOLDER, TileSize.MEDIUM, "Books", ORANGE, Glyph.BOOKS,
+        listOf(AUDIOBOOKSHELF, "com.amazon.kindle"),
+    )
     val watch = TileDef(
         "watch", TileKind.FOLDER, TileSize.MEDIUM, "Watch", PURPLE, Glyph.WATCH,
         listOf("com.crunchyroll.crunchyroid", "org.jellyfin.mobile", "com.google.android.youtube"),
@@ -105,7 +110,7 @@ object Catalog {
         ),
     )
 
-    val folders = listOf(school, talk, mail, crochet, watch, shopping, home, money, tools)
+    val folders = listOf(school, talk, mail, crochet, books, watch, shopping, home, money, tools)
 
     // One continuous run of tiles, no headers: sideways in landscape, down in portrait.
     // The count is chosen so the run ends on a full column / full row either way.
@@ -123,7 +128,8 @@ object Catalog {
                 // Opens Jellyseerr on Athena so she can ask for a movie or show (address in settings).
                 TileDef("request", TileKind.REQUEST, TileSize.MEDIUM, "Request a movie", RED, Glyph.REQUEST),
                 TileDef("spotify", TileKind.APP, TileSize.MEDIUM, "Spotify", packages = listOf("com.spotify.music")),
-                TileDef("kindle", TileKind.APP, TileSize.MEDIUM, "Kindle", packages = listOf("com.amazon.kindle")),
+                // Took the Kindle tile's spot, so the screen stays gap-free. Kindle is inside.
+                books,
                 TileDef("chrome", TileKind.APP, TileSize.MEDIUM, "Internet", packages = listOf("com.android.chrome", "com.sec.android.app.sbrowser")),
                 TileDef("files", TileKind.APP, TileSize.MEDIUM, "My files", labelHint = "AiData", packages = listOf("com.asustor.aidata")),
                 TileDef("game", TileKind.APP, TileSize.MEDIUM, "Royal Match", packages = listOf("com.dreamgames.royalmatch")),
@@ -133,6 +139,9 @@ object Catalog {
             ),
         ),
     )
+
+    /** Tiles that were replaced: old id to new id, so a saved arrangement keeps the spot. */
+    val renamedTiles = mapOf("kindle" to "books")
 
     /** The start screen's tiles in their default order. */
     val startTiles: List<TileDef> get() = groups.flatMap { it.tiles }
@@ -178,7 +187,7 @@ fun applyOrder(defaults: List<TileDef>, saved: String): List<TileDef> {
     if (saved.isBlank()) return defaults
     val byId = defaults.associateBy { it.id }
     val seen = mutableSetOf<String>()
-    val out = saved.split(',').mapNotNull { byId[it.trim()] }.filter { seen.add(it.id) }.toMutableList()
+    val out = saved.split(',').mapNotNull { id -> id.trim().let { byId[Catalog.renamedTiles[it] ?: it] } }.filter { seen.add(it.id) }.toMutableList()
     defaults.filterTo(out) { it.id !in seen }
     return out
 }

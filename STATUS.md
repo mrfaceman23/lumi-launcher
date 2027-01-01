@@ -6,6 +6,7 @@
 - **Version:** 0.1.3
 - **Last done (Dec 2):** 0.1.3 released: Request a movie tile opens Jellyseerr on Athena (http://100.73.189.28:5055) over Tailscale; Camera moved into Tools (Jordan OK'd). Needs Tailscale installed and on, on her tablet.
 - **Last done:** Nov 11: 0.1.2, the new Coder's Desk app sits first in the School folder (old web link hides once the app is installed).
+- **Waiting for Jordan's go (Jan 1, 2027):** 0.1.4 on branch `books-tile`: Books folder (Audiobookshelf, Comics = Kavita on the NAS, Kindle) in the Kindle tile's spot. CatalogTest 12/12 and the build pass. ScreenshotTest not run (Maven Central rate limit), so the folder hasn't been looked at. Don't merge before Kavita answers and Mom has her own limited account. Don't start build.yml on the branch: it would publish a Release.
 - **Next step:** Bugs only.
 - **Blocked on:** My files tile waits on AiData being installed on her tablet.
 - **Done when:** Done: marked complete Oct 31.

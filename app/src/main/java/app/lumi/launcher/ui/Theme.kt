@@ -71,6 +71,8 @@ private val glyphPaths: Map<Glyph, String> = mapOf(
     Glyph.LISTEN to "M4 15v-3a8 8 0 0 1 16 0v3 M4 15h3v5H4z M17 15h3v5h-3z",
     Glyph.ALL_APPS to "M5 12h14 M13 6l6 6-6 6",
     Glyph.REQUEST to "M3 9h18v11H3z M3 9l2-5h4l-2 5 M9 4h4l-2 5 M13 4h4l-2 5 M12 12v6 M9 15h6",
+    Glyph.BOOKS to "M4 4h4v16H4z M8 4h4v16H8z M13.5 5.2l3.8-1 3.7 14.6-3.8 1z M4 8h8 M4 16h8",
+    Glyph.COMICS to "M4 3h16v18H4z M4 11h16 M13 3v8 M10 11v10",
 )
 
 private val parsed = glyphPaths.mapValues { (_, d) -> PathParser().parsePathString(d).toPath() }
