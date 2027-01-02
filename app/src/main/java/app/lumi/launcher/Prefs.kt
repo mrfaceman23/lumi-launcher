@@ -31,9 +31,9 @@ class Prefs(context: Context) {
         get() = sp.getString("request_url", null) ?: "http://100.73.189.28:5055"
         set(v) = sp.edit().putString("request_url", v.trim().trimEnd('/')).apply()
 
-    /** Kavita on the NAS, where her comics are. Shows up in the Books folder when set. */
+    /** Kavita on the NAS, where her comics are, reached over Tailscale. Shows up in the Books folder when set. */
     var comicsUrl: String
-        get() = sp.getString("comics_url", null) ?: "http://192.168.1.82:5000"
+        get() = sp.getString("comics_url", null) ?: "https://godtiernas.tail24e538.ts.net:8443"
         set(v) = sp.edit().putString("comics_url", v.trim().trimEnd('/')).apply()
 
     /** Audiobookshelf server on the NAS, e.g. http://192.168.1.82:13378 */

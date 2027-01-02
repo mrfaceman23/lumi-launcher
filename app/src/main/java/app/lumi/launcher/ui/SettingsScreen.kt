@@ -99,7 +99,7 @@ fun SettingsScreen(vm: LauncherViewModel, onMakeDefault: () -> Unit, versionName
             Field("Jellyseerr address (Tailscale must be on)", requestUrl, KeyboardType.Uri) { requestUrl = it }
 
             Heading("Books folder")
-            Field("Comics address (Kavita on the NAS)", comicsUrl, KeyboardType.Uri) { comicsUrl = it }
+            Field("Comics address (Kavita, Tailscale must be on)", comicsUrl, KeyboardType.Uri) { comicsUrl = it }
 
             Heading("Audiobookshelf (Keep listening tile)")
             Field("Server address, like http://192.168.1.82:13378", absUrl, KeyboardType.Uri) { absUrl = it }

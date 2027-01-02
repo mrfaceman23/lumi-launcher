@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.1.4
-- New Books folder: Audiobookshelf, Comics and Kindle in one place. Comics opens Kavita on the NAS in her browser; the address can be changed in settings.
+- New Books folder: Audiobookshelf, Comics and Kindle in one place. Comics opens Kavita on the NAS in her browser, over Tailscale, so it works away from home too; the address can be changed in settings.
 - It takes the Kindle tile's spot (even if she moved it), so the start screen stays gap-free. Keep listening stays where it is.
 
 ## 0.1.3
